@@ -1,0 +1,81 @@
+/* v4 推荐：一次性引入 Tailwind */
+@import "tailwindcss";
+
+/* 设计令牌（与 shadcn/ui 适配） */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+  }
+
+  * { @apply border-[hsl(var(--border))]; }
+  body { @apply bg-[hsl(var(--background))] text-[hsl(var(--foreground))] antialiased; }
+}
+
+/* 自定义工具类（v4 推荐直接在 CSS 定义，避免配置文件） */
+@layer utilities {
+  .container-2xl { @apply max-w-[1200px] mx-auto px-4; }
+
+  /* 首页左大卡片背景，接近你截图的蓝紫渐变 */
+  .hero-gradient {
+    background:
+      radial-gradient(1200px 600px at -10% -20%, rgba(56, 97, 251, .22), transparent 60%),
+      radial-gradient(800px 400px at 110% 120%, rgba(104, 222, 255, .18), transparent 60%),
+      linear-gradient(to bottom right, rgba(88, 130, 255, .25), rgba(140, 90, 255, .15));
+  }
+
+  /* 如需动画，直接定义 keyframes + 一个工具类即可 */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in-up { animation: fadeInUp .35s ease-out both; }
+
+  /* 无限滚动动画关键帧定义 */
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  
+  @keyframes marquee-reverse {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(0); }
+  }
+
+  /* 不同速度的动画工具类 */
+  .animate-marquee-10 { animation: marquee 10s linear infinite; }
+  .animate-marquee-15 { animation: marquee 15s linear infinite; }
+  .animate-marquee-20 { animation: marquee 20s linear infinite; }
+  .animate-marquee-28 { animation: marquee 28s linear infinite; }
+  .animate-marquee-35 { animation: marquee 35s linear infinite; }
+  
+  .animate-marquee-reverse-10 { animation: marquee-reverse 10s linear infinite; }
+  .animate-marquee-reverse-15 { animation: marquee-reverse 15s linear infinite; }
+  .animate-marquee-reverse-20 { animation: marquee-reverse 20s linear infinite; }
+  .animate-marquee-reverse-28 { animation: marquee-reverse 28s linear infinite; }
+  .animate-marquee-reverse-35 { animation: marquee-reverse 35s linear infinite; }
+}
