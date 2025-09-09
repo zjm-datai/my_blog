@@ -79,3 +79,30 @@
   .animate-marquee-reverse-28 { animation: marquee-reverse 28s linear infinite; }
   .animate-marquee-reverse-35 { animation: marquee-reverse 35s linear infinite; }
 }
+
+/* contenteditable 占位符 */
+[contenteditable][data-placeholder]:empty::before {
+  content: attr(data-placeholder);
+  pointer-events: none;
+  opacity: 0.45;
+}
+/* 确保空块可见光标 */
+[contenteditable]:empty::after { content: "\00a0"; }
+
+/* 彻底去除 contenteditable 的 outline / ring / 边框视觉 */
+[contenteditable] {
+  outline: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  background: transparent;
+}
+
+/* 选区颜色 */
+::selection { background: hsl(var(--primary) / 0.18); }
+
+/* 代码字体 */
+code, pre, .font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-variant-ligatures: none;
+}
+
