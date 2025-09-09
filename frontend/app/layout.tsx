@@ -15,9 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="zh-CN" suppressHydrationWarning>
       <body className={cn("min-h-screen font-sans flex flex-col", inter.className)}>
-        <SiteHeader />
         <main>{children}</main>
-        <SiteFooter />
       </body>
     </html>
   )

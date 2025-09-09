@@ -1,4 +1,4 @@
-import { ArticleCard } from "@/app/blog/components/artical-card"
+import { ArticleCard } from "./artical-card"
 import { Separator } from "@/components/ui/separator"
 import { type Post } from "@/lib/data"
 

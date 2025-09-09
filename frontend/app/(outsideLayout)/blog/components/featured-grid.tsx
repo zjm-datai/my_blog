@@ -1,4 +1,4 @@
-import { ArticleCard } from "@/app/blog/components/artical-card"
+import { ArticleCard } from "./artical-card"
 import { type Post } from "@/lib/data"
 
 export function FeaturedGrid({ posts }: { posts: Post[] }) {

@@ -1,5 +1,5 @@
-import { FeaturedGrid } from "@/app/blog/components/featured-grid"
-import { CategoryTabs } from "@/app/blog/components/category-tabs"
+import { FeaturedGrid } from "./components/featured-grid"
+import { CategoryTabs } from "./components/category-tabs"
 import { posts } from "@/lib/data"
 
 export default function Page() {

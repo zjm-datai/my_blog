@@ -1,7 +1,24 @@
 [project]
-name = "backend"
-version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
-requires-python = ">=3.12"
-dependencies = []
+name = "my-blog-backend"
+version = "0.4.0"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "sqlmodel>=0.0.22",
+  "SQLAlchemy>=2.0.30",
+  "pydantic>=2.7.0",
+  "pydantic-settings>=2.2.1",
+  "python-dotenv>=1.0.1",
+  "python-multipart>=0.0.9",
+  # async drivers
+  "aiosqlite>=0.19.0",
+  "asyncpg>=0.29.0",
+  "asyncmy>=0.2.9",
+  # auth
+  "passlib[bcrypt]>=1.7.4",
+  "pyjwt[crypto]>=2.8.0"
+]
+
+[tool.uvicorn]
+factory = false

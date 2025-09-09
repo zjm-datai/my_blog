@@ -1,7 +1,7 @@
 "use client"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { PostList } from "@/app/blog/components/post-list"
+import { PostList } from "./post-list"
 import { type Post } from "@/lib/data"
 
 const ALL = ["全部", "文章", "随笔", "教程"] as const
