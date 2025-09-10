@@ -2,7 +2,7 @@
 import { Hero } from "@/components/hero"
 import { ProjectsMarquee } from "@/components/projects-marquee"
 
-export default function HomePage() {
+export default function HelloPage() {
   return (
     <>
         <Hero />

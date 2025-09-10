@@ -84,7 +84,7 @@ export default function Block({
       const off = getCaretOffsetWithin(el);
       queueCaret(block.id, off);    // 先记录
       onChange(text);               // 更新
-      // 中文结束也尝试转换（兼容“直接打出##”）
+      // 中文结束也尝试转换（兼容 “直接打出##” ）
       if (/^#{1,3}$/.test(text.trim())) {
         queueCaret(block.id, 0);
         tryTransform(text);

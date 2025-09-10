@@ -6,7 +6,7 @@ const Home = async () => {
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="mt-10 text-center">
-          <Link href='/home'>🚀</Link>
+          <Link href='/hello'>🚀</Link>
         </div>
       </div>
     </div>

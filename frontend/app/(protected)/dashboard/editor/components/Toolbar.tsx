@@ -36,7 +36,7 @@ export default function Toolbar() {
 
   return (
     <div
-      className="fixed z-40 -translate-x-1/2 -translate-y-full rounded-md border bg-background/95 p-1 shadow-lg backdrop-blur supports-[backdrop-filter]:bg-background/70"
+      className="fixed z-40 -translate-x-1/2 -translate-y-full rounded-md border bg-white p-1 shadow-lg backdrop-blur supports-[backdrop-filter]:bg-background/70"
       style={{ left: pos.x, top: pos.y }}
     >
       <div className="flex items-center gap-1">

@@ -1,8 +1,7 @@
 import "./globals.css"
 import { Inter } from "next/font/google"
 import { cn } from "@/lib/utils"
-import { SiteHeader } from "@/components/site-header"
-import { SiteFooter } from "@/components/site-footer"
+import BrowserInitializer from '@/app/components/browser-initializer'
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -15,7 +14,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="zh-CN" suppressHydrationWarning>
       <body className={cn("min-h-screen font-sans flex flex-col", inter.className)}>
-        <main>{children}</main>
+        <BrowserInitializer>
+          <main>{children}</main>
+        </BrowserInitializer>
       </body>
     </html>
   )

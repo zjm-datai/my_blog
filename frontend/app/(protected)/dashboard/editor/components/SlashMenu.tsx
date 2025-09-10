@@ -26,19 +26,44 @@ export default function SlashMenu({
   position: { x: number; y: number } | null;
 }) {
   const { dispatch } = useEditor();
+  const [menuRef, setMenuRef] = React.useState<HTMLDivElement | null>(null);
 
+  // 点击外部关闭菜单
   React.useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef && !menuRef.contains(event.target as Node)) {
+        onClose();
+      }
+    };
+
+    // 键盘ESC关闭
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [onClose]);
 
   if (!anchorId || !position) return null;
 
   return (
     <div
-      className="fixed z-30 w-72 overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-lg"
-      style={{ left: position.x, top: position.y }}
+      ref={setMenuRef}
+      className="fixed z-50 w-72 overflow-hidden rounded-md border bg-white text-gray-800 shadow-lg pointer-events-auto"
+      style={{ 
+        left: position.x, 
+        top: position.y,
+        // 防止菜单超出视口
+        maxWidth: 'calc(100vw - 20px)',
+      }}
     >
       <Command shouldFilter>
         <CommandInput placeholder="输入以筛选…" />
@@ -56,6 +81,7 @@ export default function SlashMenu({
                   }
                   onClose();
                 }}
+                className="hover:bg-gray-200 rounded-none"
               >
                 {it.label}
               </CommandItem>
