@@ -10,3 +10,8 @@ class LoginData(BaseModel):
     remember_me: bool = Field(False, description="是否记住登录状态")
     invite_token: Optional[str] = Field(None, description="邀请注册的令牌，可选")
     language: str = Field("en-US", pattern=r'^[a-z]{2}-[A-Z]{2}$', description="语言代码，如zh-CN、en-US")
+
+
+class LoginResponse(BaseModel):
+    access_token: str
+    refresh_token: str

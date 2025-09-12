@@ -1,7 +1,7 @@
 from fastapi import Depends
 from sqlmodel.ext.asyncio.session import AsyncSession
 
-from dependencies.db import db_session
+from dependencies.database import db_session
 from services.post_service import PostService
 from services.user_service import UserService
 from services.auth_service import AuthService

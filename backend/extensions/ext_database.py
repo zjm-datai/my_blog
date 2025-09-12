@@ -2,6 +2,7 @@ import re
 import logging
 from typing import Optional
 
+from fastapi import FastAPI
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 from sqlmodel.ext.asyncio.session import AsyncSession
 
@@ -20,7 +21,7 @@ async def get_session():
     async with AsyncSession(get_engine()) as session:
         yield session
 
-async def init_db(db_url: str | None = None):
+def init_db(db_url: str | None = None):
     global _engine
 
     if _engine is not None:
@@ -47,3 +48,7 @@ async def init_db(db_url: str | None = None):
         pool_timeout=config.DB_POOL_TIMEOUT,
         connect_args=connect_args,
     )
+
+def init_app(app: FastAPI):
+
+    init_db(config.DATABASE_URL)

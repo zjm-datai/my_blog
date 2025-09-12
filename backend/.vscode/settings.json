@@ -3,6 +3,8 @@
         "**/__pycache__/": true,
         "**/*.pyc": true
     },
-    "editor.fontSize": 16,
+    "editor.fontSize": 14,
     "python-envs.pythonProjects": [],
+    "editor.fontFamily": "Fira Code",
+    "editor.fontLigatures": true,
 }

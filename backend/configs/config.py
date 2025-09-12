@@ -1,11 +1,13 @@
 from typing import List
 from pydantic import Field
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import SettingsConfigDict
 
+from .redis_config import RedisConfig
 from .log_config import LogConfig
 
 class Config(
-    LogConfig
+    LogConfig,
+    RedisConfig
 ):
     DATABASE_URL: str = Field(default="sqlite:///./blog.db")
     DB_ECHO: bool = Field(default=False)

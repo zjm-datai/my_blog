@@ -17,7 +17,10 @@ dependencies = [
   "asyncmy>=0.2.9",
   # auth
   "passlib[bcrypt]>=1.7.4",
-  "pyjwt[crypto]>=2.8.0"
+  "pyjwt[crypto]>=2.8.0",
+  "redis>=6.4.0",
+  "pytz>=2025.2",
+  "alembic>=1.16.5",
 ]
 
 [tool.uvicorn]
